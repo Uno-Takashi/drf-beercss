@@ -1,6 +1,7 @@
 import pytest
+from django.core.checks import run_checks
 
-from drf_beercss import checks, conf
+from drf_beercss import conf
 from drf_beercss.templatetags import drf_beercss as tags
 
 
@@ -38,9 +39,14 @@ def test_own_values(options):
     assert theme["stylesheets"][1:] == ["/static/shop/api.css", "https://example.com/a.css"]
 
 
+def messages() -> list[str]:
+    """What `manage.py check` says about the theme."""
+    return [message.id for message in run_checks() if message.id.startswith("drf_beercss.")]
+
+
 def test_checks_accept_the_defaults(options):
     options(**conf.DEFAULTS)
-    assert checks.check_options() == []
+    assert messages() == []
 
 
 @pytest.mark.parametrize(
@@ -53,17 +59,10 @@ def test_checks_accept_the_defaults(options):
 )
 def test_checks_find_mistakes(options, values, expected):
     options(**values)
-    assert [message.id for message in checks.check_options()] == [expected]
+    assert messages() == [expected]
 
 
-def test_checks_accept_this_order():
-    assert checks.check_order() == []
-
-
-def test_checks_find_the_wrong_order(monkeypatch):
-    class App:
-        def __init__(self, name):
-            self.name = name
-
-    monkeypatch.setattr(checks.apps, "get_app_configs", lambda: [App("rest_framework"), App("drf_beercss")])
-    assert [message.id for message in checks.check_order()] == ["drf_beercss.E001"]
+def test_checks_find_the_wrong_order(options, settings):
+    others = [name for name in settings.INSTALLED_APPS if name != "drf_beercss"]
+    settings.INSTALLED_APPS = [*others, "drf_beercss"]
+    assert messages() == ["drf_beercss.E001"]
