@@ -98,3 +98,7 @@ body {
         border: 0.0625rem solid;
     }
 }
+:is(.-input, .-textarea)::placeholder {
+    color: var(--dr-muted);
+    opacity: 1;
+}
