@@ -1,0 +1,33 @@
+{
+  "stylesheet": "beercss/dist/cdn/beer.css",
+  "root": {
+    "light": "",
+    "dark": ""
+  },
+  "body": {
+    "light": "class=\"light\"",
+    "dark": "class=\"dark\""
+  },
+  "samples": {
+    "primary button": {
+      "html": "<button data-sample>POST</button>",
+      "state": "list",
+      "ours": ".form-actions .btn-primary"
+    },
+    "outline button": {
+      "html": "<button class=\"border\" data-sample>Search</button>",
+      "state": "list-filters",
+      "ours": "#filtersModal .input-group .btn"
+    },
+    "destructive button": {
+      "html": "<button class=\"error\" data-sample>Delete</button>",
+      "state": "detail",
+      "ours": ".btn-danger"
+    },
+    "table": {
+      "html": "<table><tbody><tr><td data-sample>1</td></tr></tbody></table>",
+      "state": "admin-list",
+      "ours": "td"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+/* The names of the frame (frame.css) for the colours of Beer CSS, and where it meets the markup of REST framework. */
+:root {
+    --dr-page: var(--surface);
+    --dr-surface: var(--surface-container-low);
+    --dr-bar: var(--surface-container);
+    --dr-text: var(--on-surface);
+    --dr-muted: var(--on-surface-variant);
+    --dr-border: var(--outline-variant);
+    --dr-hover: var(--surface-container-highest);
+    --dr-code: var(--surface-container);
+    --dr-link: var(--primary);
+    --dr-primary: var(--primary);
+    --dr-accent: var(--primary);
+    --dr-danger: var(--error);
+    --dr-radius: 0.75rem;
+    --dr-font: var(--font);
+    --dr-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body {
+    overflow-x: visible;
+}
+.btn,
+.-page {
+    position: relative;
+    border-radius: var(--_round);
+}
+.dropdown-menu {
+    inset: 100% auto auto 0;
+}
+.dropdown-menu:not(.-menu-open) {
+    display: none;
+}
+.-menu-open {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+.navbar .dropdown-menu {
+    inset-inline: auto 0;
+}
+@media (min-width: 40rem) {
+    #content .dropdown-menu {
+        inset-inline: auto 0;
+    }
+}
+.-card input.btn {
+    box-sizing: border-box;
+}
+.-login-error {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+}
+.-input,
+.-textarea,
+.-select {
+    min-height: 2.75rem;
+    padding: 0.5625rem 0.9375rem;
+    background-color: transparent;
+    border: 0.0625rem solid var(--outline);
+    border-radius: 0.25rem;
+    outline: none;
+    color: var(--on-surface);
+    font: inherit;
+    font-size: 1rem;
+}
+:is(.-input, .-textarea, .-select):focus {
+    padding: 0.5rem 0.875rem;
+    border: 0.125rem solid var(--primary);
+    outline: none;
+}
+.-invalid {
+    border-color: var(--error);
+}
+.-select:not([multiple], [size]:not([size="1"])) {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237a757f'%3E%3Cpath d='m7 10 5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.5rem;
+}
+.-select option {
+    background: var(--surface-container);
+}
+.-check {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--primary);
+}
+:is(.-label, .-side-label, form.form label) {
+    color: var(--on-surface-variant);
+    font-size: 0.875rem;
+}
+.modal-content {
+    border: 0;
+    border-radius: 1.75rem;
+}
+@media (forced-colors: active) {
+    .btn {
+        border: 0.0625rem solid;
+    }
+}
