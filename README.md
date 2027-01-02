@@ -1,7 +1,7 @@
 # drf-beercss
 
 [![CI](https://github.com/Uno-Takashi/drf-beercss/actions/workflows/ci.yml/badge.svg)](https://github.com/Uno-Takashi/drf-beercss/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Funo-takashi.github.io%2Fdrf-beercss%2Fcoverage%2Fbadge.json)](https://uno-takashi.github.io/drf-beercss/coverage/)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdrf-beercss.u-not.app%2Fcoverage%2Fbadge.json)](https://drf-beercss.u-not.app/coverage/)
 [![PyPI](https://img.shields.io/pypi/v/drf-beercss)](https://pypi.org/project/drf-beercss/)
 
 The [browsable API](https://www.django-rest-framework.org/topics/browsable-api/) of Django REST framework in the design
@@ -16,7 +16,7 @@ of [Beer CSS](https://www.beercss.com): lists, details, forms, filters, pages, t
 - **Tested** in Chromium, Firefox and WebKit: the contrast on all pages, the menus, tabs and boxes, and the look of the
   parts against Beer CSS itself.
 
-[Look at all pages in the preview](https://uno-takashi.github.io/drf-beercss/).
+[Look at all pages in the preview](https://drf-beercss.u-not.app/).
 
 ## Installation
 
